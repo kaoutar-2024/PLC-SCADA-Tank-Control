@@ -1,0 +1,2 @@
+pymodbus==3.6.9
+streamlit>=1.40,<2
