@@ -109,3 +109,9 @@ The repository includes `plc/openplc_tank.st` with located virtual variables and
 ## Automated checks
 
 [View GitHub Actions runs](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
+
+## Actual browser capture
+
+![Running local simulation interface](docs/media/tank-ui.png)
+
+Captured automatically in Chromium during the local software integration lab.
