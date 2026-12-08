@@ -18,7 +18,7 @@
 
 [Verified test results](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48156411447) · [Demo export workflow](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48157180048) · [Validation scope and limitations](docs/validation.md)
 
-The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48157180048/artifacts/16213117231)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. These are generated simulations, not recordings of a physical installation.
+The permanent GIF and MP4 below are generated software demonstrations; actual browser captures are provided separately.
 
 ## Generated simulation
 
@@ -104,7 +104,7 @@ This SVG animation illustrates the automatic cycle; it is not a recording of the
 
 ![Proposed OpenPLC architecture](docs/openplc-architecture.svg)
 
-The repository includes `plc/openplc_tank.st` with located virtual variables and a cyclic task configuration. See [OpenPLC lab instructions](docs/openplc-lab.md) for the proposed mapping and validation cases. Runtime compilation and the virtual process bridge are not yet verified. The existing Python Modbus lab remains a separate demonstration.
+The repository includes `plc/openplc_tank.st` with located virtual variables and a cyclic task configuration. See [OpenPLC lab instructions](docs/openplc-lab.md) for the proposed mapping and validation cases. MATIEC translation to C passed ([compiler run](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48160549172)); full OpenPLC execution and the virtual process bridge remain unverified. The existing Python Modbus lab remains a separate demonstration.
 
 ## Automated checks
 
