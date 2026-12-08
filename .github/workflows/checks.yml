@@ -14,3 +14,9 @@ jobs:
       - run: python -m py_compile app.py controller.py modbus_lab.py scada.py
       - run: pip install pymodbus==3.6.9
       - run: python tests/modbus_integration.py
+      - run: pip install pillow
+      - run: python generate_demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-demo
+          path: results/demo.gif
