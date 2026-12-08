@@ -20,6 +20,14 @@
 
 The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48157180048/artifacts/16213117231)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. These are generated simulations, not recordings of a physical installation.
 
+## Generated simulation
+
+![Virtual tank controller simulation](docs/media/demo.gif)
+
+[View MP4 demonstration](docs/media/demo.mp4)
+
+Generated using the Python controller, not an OpenPLC runtime or a physical tank.
+
 ## Project details
 
 A virtual tank with automatic filling, manual operation and high-level protection. The browser interface makes the control sequence visible without requiring pumps, valves or a physical PLC.
