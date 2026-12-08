@@ -75,3 +75,7 @@ This SVG animation illustrates the automatic cycle; it is not a recording of the
 ![Proposed OpenPLC architecture](docs/openplc-architecture.svg)
 
 The repository includes `plc/openplc_tank.st` with located virtual variables and a cyclic task configuration. See [OpenPLC lab instructions](docs/openplc-lab.md) for the proposed mapping and validation cases. Runtime compilation and the virtual process bridge are not yet verified. The existing Python Modbus lab remains a separate demonstration.
+
+## Automated checks
+
+[View GitHub Actions runs](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
