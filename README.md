@@ -1,4 +1,26 @@
-# PLC-SCADA Tank Control
+<h1 align="center">PLC-SCADA Tank Control</h1>
+<p align="center"><strong>Software-only process automation and supervisory monitoring</strong></p>
+<p align="center">Python · Modbus TCP · Streamlit · Structured Text</p>
+<p align="center"><a href="https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48156411447"><img alt="Verified workflow" src="https://img.shields.io/badge/verified%20workflow-passed-brightgreen"></a> <a href="https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions"><img alt="CI" src="https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/workflows/checks.yml/badge.svg"></a> <img alt="Scope" src="https://img.shields.io/badge/scope-software%20prototype-blue"></p>
+
+## Highlights
+
+- Virtual tank and automatic/manual modes
+- Separate Modbus server and SCADA client
+- Structured Text migration reference
+- Automated virtual process integration test
+
+## Visual overview
+
+![Architecture](docs/openplc-architecture.svg)
+
+![Illustrative animation](docs/tank-cycle.svg)
+
+[Verified test results](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48156411447) · [Demo export workflow](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48157180048) · [Validation scope and limitations](docs/validation.md)
+
+The demo workflow is configured to export GIF and MP4 files as artifacts. Check its status before downloading. These are generated simulations, not recordings of a physical installation.
+
+## Project details
 
 A virtual tank with automatic filling, manual operation and high-level protection. The browser interface makes the control sequence visible without requiring pumps, valves or a physical PLC.
 
@@ -31,11 +53,11 @@ Open the local URL printed by Streamlit. Select a mode and advance the simulatio
 
 ## Validation plan
 
-Exercise the low and high thresholds, manual mode and high-level override. The interface currently executes Python logic, not the OpenPLC runtime. Modbus and Ignition integration remain future work. This is a software-only demonstration, not a controller for physical equipment.
+Exercise the low and high thresholds, manual mode and high-level override. The interface currently executes Python logic, not the OpenPLC runtime. The Python Modbus lab is implemented; Ignition remains future work. This is a software-only demonstration, not a controller for physical equipment.
 
 ## Automated checks
 
-Run `python -m unittest discover -s tests -v` from the repository root after installing dependencies. The test suite is provided but has not yet been verified in the target environment.
+Run `python -m unittest discover -s tests -v` from the repository root after installing dependencies. The unit tests passed in GitHub Actions.
 
 ## Networked supervision lab
 
@@ -62,7 +84,7 @@ streamlit run scada.py
 
 The panel polls the holding registers every second. Apply a mode or drain change and observe the level and pump state. See [register map](docs/modbus-map.md) for addresses and scaling.
 
-This demonstration uses a Python Modbus server, not the OpenPLC runtime. The Structured Text source is a reference for a future OpenPLC port. Ignition integration and end-to-end tests are pending. The simulator is local-only and must not be connected to physical equipment.
+This demonstration uses a Python Modbus server, not the OpenPLC runtime. The Structured Text source is a reference for a future OpenPLC port. The virtual Modbus integration test passed; Ignition remains unverified. The simulator is local-only and must not be connected to physical equipment.
 
 ## Animated process illustration
 
