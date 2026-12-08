@@ -1,16 +1,34 @@
 # PLC-SCADA Tank Control
 
-Software-only tank process simulation with Structured Text and supervisory control.
+A virtual tank with automatic filling, manual operation and high-level protection. The browser interface makes the control sequence visible without requiring pumps, valves or a physical PLC.
 
 ## Architecture
-
 ```mermaid
 flowchart LR
- A[Virtual tank] --> B[PLC logic]
- B --> A
- B <-->|Modbus| C[SCADA]
+ U[Operator] --> H[Streamlit interface]
+ H --> C[Simulated controller]
+ C --> P[Virtual tank]
+ P -->|Level feedback| C
+ C --> H
 ```
 
-## Status
+Automatic mode starts filling at 20% and stops at 80%. A high-level condition disables the simulated pump. The drain setting represents consumption from the tank.
 
-Initial design. Implementation and validation are pending. No industrial hardware deployment is claimed.
+## Run locally
+```bash
+python -m venv .venv
+pip install -r requirements.txt
+streamlit run app.py
+```
+Activate the virtual environment before installing dependencies (on Windows PowerShell: `.venv\\Scripts\\Activate.ps1`).
+
+Open the local URL printed by Streamlit. Select a mode and advance the simulation one step at a time.
+
+## Files
+
+- `app.py`: process model, controller and supervisory interface.
+- `plc/tank.st`: equivalent Structured Text logic for further OpenPLC integration.
+
+## Validation plan
+
+Exercise the low and high thresholds, manual mode and high-level override. The interface currently executes Python logic, not the OpenPLC runtime. Modbus and Ignition integration remain future work. This is a software-only demonstration, not a controller for physical equipment.
