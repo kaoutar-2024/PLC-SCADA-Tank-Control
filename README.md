@@ -32,3 +32,7 @@ Open the local URL printed by Streamlit. Select a mode and advance the simulatio
 ## Validation plan
 
 Exercise the low and high thresholds, manual mode and high-level override. The interface currently executes Python logic, not the OpenPLC runtime. Modbus and Ignition integration remain future work. This is a software-only demonstration, not a controller for physical equipment.
+
+## Automated checks
+
+Run `python -m unittest discover -s tests -v` from the repository root after installing dependencies. The test suite is provided but has not yet been verified in the target environment.
