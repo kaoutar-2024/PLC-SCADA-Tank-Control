@@ -29,4 +29,8 @@ Install OpenPLC Editor and Runtime using the official project documentation. Cre
 | Manual command on, level 950 | Pump off, alarm on |
 | Manual command off, level 300 | Pump off |
 
-Record actual results only after executing the runtime. The existing Python SCADA client uses a different register map and cannot be treated as an OpenPLC client without adaptation. Runtime compilation, virtual I/O bridge and Ignition integration are pending.
+Record actual results only after executing the runtime. The existing Python SCADA client uses a different register map and cannot be treated as an OpenPLC client without adaptation. MATIEC translation to C passed in CI. Full OpenPLC runtime execution, virtual I/O bridge and Ignition integration remain pending.
+
+## Verified compiler result
+
+[MATIEC CI run](https://github.com/kaoutar-2024/PLC-SCADA-Tank-Control/actions/runs/48159157573) completed successfully and uploaded generated C sources. This is a compiler check, not a runtime or hardware test.
