@@ -63,3 +63,9 @@ streamlit run scada.py
 The panel polls the holding registers every second. Apply a mode or drain change and observe the level and pump state. See [register map](docs/modbus-map.md) for addresses and scaling.
 
 This demonstration uses a Python Modbus server, not the OpenPLC runtime. The Structured Text source is a reference for a future OpenPLC port. Ignition integration and end-to-end tests are pending. The simulator is local-only and must not be connected to physical equipment.
+
+## Animated process illustration
+
+![Illustrative tank filling cycle](docs/tank-cycle.svg)
+
+This SVG animation illustrates the automatic cycle; it is not a recording of the running application. Some viewers may display only the first frame.
