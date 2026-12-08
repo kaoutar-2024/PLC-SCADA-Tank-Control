@@ -27,6 +27,12 @@ jobs:
           mkdir -p results/st
           /tmp/matiec/iec2c -I /tmp/matiec/lib -T results/st plc/openplc_tank.st
           ls -l results/st
+      - name: Inspect generated runtime interface
+        run: |
+          find results/st -maxdepth 1 -type f -print
+          cat results/st/LOCATED_VARIABLES.h
+          cat results/st/Config0.h
+          grep -nE 'config_init__|config_run__|__IW0|__IX0|__QX0' results/st/*.c results/st/*.h || true
       - uses: actions/upload-artifact@v4
         with:
           name: structured-text-generated-c
