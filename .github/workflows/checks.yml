@@ -14,6 +14,16 @@ jobs:
       - run: python -m py_compile app.py controller.py modbus_lab.py scada.py
       - run: pip install pymodbus==3.6.9
       - run: python tests/modbus_integration.py
+      - name: Capture actual simulation interface
+        run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+          streamlit run app.py --server.headless true --server.port 8501 > /tmp/tank-ui.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8501/_stcore/health && break
+            sleep 1
+          done
+          python tests/capture_ui.py
       - run: pip install pillow
       - run: python generate_demo.py
       - run: sudo apt-get install -y ffmpeg
@@ -24,11 +34,12 @@ jobs:
           path: |
             results/demo.gif
             results/demo.mp4
+            results/tank-ui.png
       - name: Publish generated media
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
             mkdir -p docs/media
-            cp results/demo.gif results/demo.mp4 docs/media/
+            cp results/demo.gif results/demo.mp4 results/tank-ui.png docs/media/
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -f docs/media/
