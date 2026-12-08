@@ -1,0 +1,33 @@
+name: Structured Text compilation
+on:
+  push:
+    paths:
+      - 'plc/**'
+      - '.github/workflows/structured-text.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build IEC 61131-3 compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake flex bison
+          git clone --depth 1 https://github.com/beremiz/matiec.git /tmp/matiec
+          cd /tmp/matiec
+          autoreconf -i
+          ./configure
+          make -j2
+      - name: Translate virtual controller to C
+        run: |
+          mkdir -p results/st
+          /tmp/matiec/iec2c -I /tmp/matiec/lib -T results/st plc/openplc_tank.st
+          ls -l results/st
+      - uses: actions/upload-artifact@v4
+        with:
+          name: structured-text-generated-c
+          path: results/st/
